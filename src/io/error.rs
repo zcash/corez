@@ -91,6 +91,19 @@ impl Error {
         }
     }
 
+    /// Creates a new I/O error of kind [`ErrorKind::Other`] from an error source.
+    ///
+    /// `Error::other(error)` is a shortcut for
+    /// `Error::new(ErrorKind::Other, error)`, and matches the signature of
+    /// [`std::io::Error::other`].
+    #[cfg(feature = "alloc")]
+    pub fn other<E>(error: E) -> Self
+    where
+        E: Into<alloc::boxed::Box<dyn core::error::Error + Send + Sync>>,
+    {
+        Self::new(ErrorKind::Other, error)
+    }
+
     /// Returns the corresponding [`ErrorKind`] for this error.
     pub fn kind(&self) -> ErrorKind {
         self.kind
