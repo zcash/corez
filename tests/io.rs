@@ -492,6 +492,21 @@ fn write_fmt_propagates_io_error() {
 }
 
 // ---------------------------------------------------------------------------
+// Error — other()
+// ---------------------------------------------------------------------------
+
+#[test]
+#[cfg(feature = "alloc")]
+fn other_matches_new_with_kind_other() {
+    let short = corez::io::Error::other("widget missing");
+    let long = corez::io::Error::new(ErrorKind::Other, "widget missing");
+    assert_eq!(short.kind(), ErrorKind::Other);
+    assert_eq!(short.to_string(), "widget missing");
+    assert_eq!(short.kind(), long.kind());
+    assert_eq!(short.to_string(), long.to_string());
+}
+
+// ---------------------------------------------------------------------------
 // Error — source()
 // ---------------------------------------------------------------------------
 

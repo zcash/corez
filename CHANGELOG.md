@@ -7,6 +7,10 @@ and this library adheres to Rust's notion of
 
 ## [Unreleased]
 
+### Added
+- `corez::io::Error::other`, available with the `alloc` feature. Without the
+  `std` feature, `io::Error` had no counterpart to `std::io::Error::other`.
+
 ### Changed
 - Without the `std` feature, `Read::read_exact` now fails in the same way as
   `std::io::Read::read_exact` when the input ends before the buffer is full:
